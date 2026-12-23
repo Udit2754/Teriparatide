@@ -1,0 +1,30 @@
+/* The evidence: words on the left, two fields of bones on the right, as in the opening frames */
+#build .bones{position:relative;display:block;aspect-ratio:1/.94}
+#build .bones canvas{position:absolute;max-width:none}
+#build .pairs{position:relative}
+#build .again{position:absolute;inset:0;padding:0;border:0;background:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#build .again:focus-visible{outline-offset:8px}
+/* the final number holds the space (and is what a screen reader hears); the counting number lies over it */
+#build .pairs strong{position:relative;display:inline-block;margin-left:-.05em;font-variant-numeric:tabular-nums}
+#build .pairs strong span:first-child{opacity:0}
+#build .pairs strong span+span{position:absolute;left:0;top:0}
+/* the key uses the same pictures, and "One woman" darkens together with the bones */
+#build .key i{position:relative;margin-left:-5px;flex:none;width:36px;height:32px;background:url(img/ev-bones.webp) 0 0/1000% 500%}
+#build .key i.well:after{content:"";position:absolute;inset:0;background:url(img/ev-bones.webp) 11.111% 0/1000% 500%;opacity:var(--lit,0)}
+#build .key i.hurt{background-position:100% 0}
+
+/* the footnote sits level with the numbers; the bones run to the same right edge as the menu */
+@media (min-width:820px){
+  #build{padding-right:28px}
+  #build .trialrow{grid-template-columns:28vw minmax(0,1fr);gap:clamp(36px,4vw,72px);align-items:stretch}
+  #build .trialrow>div:first-child{display:flex;flex-direction:column}
+  #build .head{margin-bottom:24px}
+  #build .trialrow .aside{margin-top:auto;padding-top:20px}
+  #build .pairs{gap:clamp(24px,2.8vw,48px);margin-top:20px}
+}
+@media (max-width:819px){
+  #build .trialrow{gap:clamp(8px,calc(var(--small)*.04 - 18px),16px)}
+  #build p{line-height:1.35} #build .aside{line-height:1.3}
+  #build .key i{width:27px;height:24px;margin-block:-2px}
+  #build .bones{aspect-ratio:auto;height:clamp(132px,calc(var(--small)*.4 - 126px),190px)}
+}

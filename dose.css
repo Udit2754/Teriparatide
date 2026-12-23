@@ -1,0 +1,40 @@
+/* The daily dose. The tissue is measured in units: --u is one unit on screen, --x where the needle stands, --y the height of the skin there. */
+#taken{--u:max(9.8svh,4.4vw);--x:clamp(100vw - 10*var(--u) + 2px,62vw,13*var(--u) - 2px);--y:39svh;overflow-x:clip;height:100vh;height:100svh;justify-content:flex-start;gap:0;padding-block:9.4svh 5.4svh}
+#taken>:not(.flesh){position:relative}
+#taken .flesh{position:absolute;left:calc(var(--x) - 13*var(--u));top:calc(var(--y) - 1.07*var(--u));width:calc(23*var(--u));height:calc(4.6*var(--u));pointer-events:none}
+#taken .cut{display:block;width:100%;height:100%}
+#taken canvas{position:absolute;left:calc(7.2*var(--u));top:calc(.95*var(--u));width:calc(11.6*var(--u));height:calc(2.5*var(--u))}
+/* the picture's corner is .12 units from the needle tip; the pen turns and slides around that tip */
+#taken .pen{--turn:0deg;position:absolute;left:calc(12.83*var(--u));top:calc(-2.82*var(--u));width:calc(2.97*var(--u));height:calc(4.84*var(--u));transform-origin:4.04% 97.52%}
+/* same label as on the bone */
+#taken .flesh span{position:absolute;left:0;top:0;font-size:15px;line-height:1;font-weight:600;background:var(--deep);padding:6px 10px;border-radius:2px}
+#taken .dayline{margin-top:auto;height:23svh}
+#taken #daycurve{position:absolute;inset:0;height:100%;max-height:none}
+#taken #daycurve text{font-size:14px;fill:var(--soft)}
+#taken #daycurve text[font-weight]{font-size:17px;fill:var(--text)}
+#taken #daycurve g{transition:opacity .35s}
+/* the whole plot is the control: its handle is the marker on the curve */
+#taken #hour{position:absolute;left:-22px;top:0;width:calc(100% + 44px);height:100%;opacity:0;touch-action:pan-y}
+#hour::-webkit-slider-runnable-track{height:100%}
+#hour::-webkit-slider-thumb{width:44px;height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+#hour::-moz-range-track{height:100%} #hour::-moz-range-thumb{width:44px;height:100%;border:0;border-radius:0;box-shadow:none}
+#hour:active{cursor:grabbing}
+#taken .ring{opacity:0} #taken .dayline:has(:focus-visible) .ring{opacity:1}
+#taken .big{margin-top:2.2svh}
+
+@media (min-width:820px) and (max-height:820px){
+  #taken{padding-block:36px 24px;--y:39.5svh}
+  #taken .head p{margin-top:14px} #taken .head .aside{margin-top:10px}
+  #taken .big{margin-top:8px}
+}
+@media (max-width:819px){
+  #taken{--u:calc(var(--small)*.075);--x:80vw;--y:calc(var(--small)*.385);height:var(--full);padding:56px var(--edge) var(--under)}
+  #taken .pen{--turn:17deg}
+  #taken .flesh span{font-size:13px;padding:3px 7px}
+  #taken .dayline{height:calc(var(--small)*.225)}
+  #taken #daycurve text{font-size:14px} #taken #daycurve text[font-weight]{font-size:15px}
+  #taken .big{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){#taken #daycurve g{transition:none}}
+
+#taken .pen{transition:opacity .25s} #taken.early .pen{opacity:0}

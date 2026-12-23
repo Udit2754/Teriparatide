@@ -1,0 +1,373 @@
+:root{
+  --marrow:#5b1a1d; --deep:#3f1013; --line:#8d4a42; --bone:#f0dcc0; --text:#fbeedd; --soft:#e9cbb7;
+  --signal:#d9f43c; --builder:#ffb597; --clearer:#c3cbf6;
+  --edge:clamp(22px,5vw,72px);
+  /* type scale: every size on the page comes from here */
+  --t-hero:clamp(34px,3.9vw,60px); --t-h2:clamp(32px,3.5vw,54px); --t-h3:clamp(18px,1.5vw,23px); --t-body:clamp(16px,1.2vw,18px); --t-small:14px; --t-num:clamp(48px,5.4vw,84px);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--marrow);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color:var(--text);font:400 var(--t-body)/1.5 Inter,"Helvetica Neue",Arial,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-wrap:pretty;overflow-x:hidden}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:var(--t-hero)}
+h2{font-size:var(--t-h2)}
+h3{font-size:var(--t-h3);font-weight:600;letter-spacing:-.015em;line-height:1.25}
+strong{font-weight:600}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--text);outline-offset:4px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:12px;z-index:9;background:var(--text);color:var(--deep);padding:10px 16px;border-radius:8px}
+.skip:focus{left:12px}
+
+#stage{position:fixed;inset:0;height:100vh;height:100lvh;overflow:hidden}
+#stage canvas,#lines{position:absolute;inset:0;width:100%;height:100%}
+#stage.flat #bone{left:auto;right:0;width:60%;background:url(img/bone-pulse.webp) left center/cover;transition:opacity .3s}
+#stage.flat.thin #bone{background-image:url(img/bone-constant.webp)} #stage.flat.away #bone{opacity:0}
+.tag{position:absolute;left:0;top:0;font-weight:600;font-size:16px;line-height:1.25;background:var(--deep);padding:8px 12px;border-radius:2px;opacity:0;transition:opacity .3s}
+.tag small{display:block;font-weight:400;font-size:13px}
+.tag.builders{color:var(--builder)} .tag.clearers{color:var(--clearer)}
+#lines line{stroke:var(--text);stroke-width:2;transition:opacity .3s}
+
+main{position:relative}
+
+/* the pill menu: a solid shape, no outline; the two bars turn into a cross when it opens */
+#menu{--w:92px;--h:0px;--ease:.32s cubic-bezier(.2,.8,.2,1);position:fixed;z-index:5;top:28px;right:28px;width:calc(var(--w) + 66px);height:44px;overflow:hidden;background:var(--deep);border-radius:22px;transition:width var(--ease),height var(--ease)}
+#menu.open{width:224px;height:calc(var(--h) + 44px)}
+#menu button{position:relative;display:block;width:100%;height:44px;padding:0 20px;border:0;background:none;text-align:left;font-size:var(--t-small);font-weight:500;letter-spacing:-.005em;white-space:nowrap}
+#menu button:before,#menu button:after{content:"";position:absolute;right:20px;top:50%;width:14px;height:1.5px;margin-top:-.75px;background:var(--text);transform:translateY(-3px);transition:transform var(--ease)}
+#menu button:after{transform:translateY(3px)} #menu.open button:before{transform:rotate(45deg)} #menu.open button:after{transform:rotate(-45deg)}
+#menu span{display:inline-block} #menu.open span{color:var(--soft)}
+#menu ol{list-style:none;padding:4px 0 16px;width:224px;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s} #menu.open ol{visibility:visible;opacity:1}
+#menu a{display:block;padding:7px 20px;font-size:16px;line-height:22px;font-weight:500;letter-spacing:-.015em;text-decoration:none;color:var(--soft);opacity:.72;transition:opacity .15s}
+#menu a:hover,#menu a[aria-current]{color:var(--text);opacity:1} #menu a[aria-current]{font-weight:600}
+#menu :focus-visible{outline-width:2px;outline-offset:-5px;border-radius:18px;opacity:1}
+section{position:relative;min-height:100vh;min-height:100svh}
+.side{pointer-events:none}
+.side .copy{pointer-events:auto;width:min(33vw,500px);margin-left:var(--edge)}
+.copy>*+*{margin-top:24px}
+#hook,#close{display:flex;align-items:center}
+#hook .copy{width:min(34vw,540px)}
+.name{font-weight:500;font-size:var(--t-h3);letter-spacing:-.015em}
+.go{display:inline-block;background:var(--text);color:var(--deep);font-weight:600;text-decoration:none;padding:12px 24px;border-radius:99px}
+.go:hover{background:#fff} .go:active,.auto button:active{transform:translateY(1px)}
+.long{min-height:230vh}
+.stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
+.fact{border-top:2px solid var(--line);padding-top:20px}
+
+.wide{padding:clamp(64px,9vh,120px) var(--edge);display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,4vh,48px)}
+.head{max-width:1000px}
+.head p{margin-top:24px;max-width:680px}
+.aside{font-size:var(--t-small);color:var(--soft);max-width:680px}
+.big{letter-spacing:-.02em;font-size:clamp(18px,1.7vw,26px);line-height:1.25;font-weight:500;max-width:860px}
+
+.chain svg{display:block;width:100%;height:auto;overflow:visible}
+.chain .cord{fill:none;stroke-width:5;stroke-linejoin:round}
+#what{padding-block:clamp(52px,7vh,96px);gap:36px}
+.cutter{max-width:680px;margin-top:-14px}
+.cutter label{font-weight:600;display:block;margin-bottom:12px}
+.cutter p{margin-top:16px;width:max-content;max-width:calc(100vw - 2*var(--edge))}
+.ruler{font-size:13px;line-height:1;font-variant-numeric:tabular-nums}
+.ruler input{display:block;position:relative;z-index:1}
+.goal,.scale{position:relative;margin:0 18px}
+.goal{height:20px} .scale{height:20px}
+.ruler i{position:absolute;top:-12px;width:2px;height:7px;margin-left:-1px;background:#a8685d}
+.ruler i.ten{height:12px;background:var(--soft)}
+.ruler b{position:absolute;left:1px;top:17px;transform:translateX(-50%);font-weight:400;font-style:normal;color:var(--soft)}
+.goal i{top:20px;height:12px;width:3px;margin-left:-1.5px;background:var(--text)}
+.goal b{left:1.5px;top:-20px;font-size:17px;font-weight:600;color:var(--text)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:grab;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-14px;border-radius:50%;background:var(--text);border:9px solid var(--deep);box-shadow:0 0 0 3px var(--text)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--text);border:9px solid var(--deep);box-shadow:0 0 0 3px var(--text)}
+
+#rhythm{display:flex;flex-direction:column;justify-content:space-between}
+#rhythm .copy{padding:clamp(28px,6vh,72px) 0 24px}
+.control{display:flex;align-items:center;gap:26px}
+.press{position:relative;flex:none;width:clamp(140px,19vh,176px);aspect-ratio:1}
+.press svg{position:absolute;inset:0;fill:none;stroke-width:7}
+.press circle{stroke:var(--line)} #dial{stroke:var(--text);stroke-linecap:butt}
+.press button{position:absolute;inset:10.5%;border:0;border-radius:50%;background:var(--signal);color:#2b1a05;font-weight:600;font-size:clamp(20px,2.7vh,25px);line-height:1.1;box-shadow:inset 0 -7px 0 #a9c31d;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.press button.down{box-shadow:inset 0 3px 0 #a9c31d;transform:translateY(3px)}
+.press button:focus-visible{border-radius:50%}
+.day strong{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.day span{display:block;font-size:var(--t-small);line-height:1.35;max-width:190px}
+.auto{display:flex;flex-wrap:wrap;gap:10px}
+.auto button{font-weight:500;font-size:15px;background:var(--deep);border:1.5px solid #b87b6c;border-radius:99px;padding:10px 18px}
+.auto button:hover{border-color:var(--text)}
+.auto button[aria-pressed=true]{background:var(--text);color:var(--deep);border-color:var(--text)}
+.auto .plain{background:none;border-color:transparent;text-decoration:underline}
+.band{pointer-events:auto;background:var(--deep);display:grid;grid-template-columns:min(36vw,520px) 1fr;gap:40px;padding:26px max(var(--edge),212px) 22px var(--edge)} /* 212px: the host's 196px corner badge sits here */
+#result{letter-spacing:-.02em;font-size:clamp(20px,1.7vw,26px);line-height:1.16;font-weight:600;min-height:2.32em}
+.note{font-size:13px;line-height:1.4;color:var(--soft);margin-top:10px}
+.band figcaption{font-size:var(--t-small);color:var(--soft)}
+#trace{display:block;width:100%;height:118px}
+
+#why{padding-block:clamp(48px,6vh,88px);gap:32px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,36px);max-width:1080px}
+.pair img{display:block;width:100%;height:auto;aspect-ratio:88/60;object-fit:contain;object-position:center;padding:0 5% 0 0}
+.pair figcaption{margin-top:14px;line-height:1.35}
+.pair strong{display:block;font-size:var(--t-h3);letter-spacing:-.015em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,36px);max-width:1080px;align-items:start}
+summary{cursor:pointer;font-weight:600;padding:12px 0} summary:hover{text-decoration:underline;text-underline-offset:.2em}
+.two details{background:var(--deep);border-radius:2px;padding:6px 20px}
+.two details p{padding:2px 0 16px}
+
+.dayline svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}
+
+footer{position:relative;background:var(--deep);padding:40px var(--edge) 32px;font-size:var(--t-small);line-height:1.5}
+footer>*{max-width:820px}
+footer>*+*{margin-top:12px}
+footer li{margin:8px 0}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.split .aside{margin-top:20px}
+#taken{gap:28px;padding-block:clamp(44px,6vh,88px)}
+.inject{width:100%;height:auto;font-family:inherit}
+#build .head{max-width:none}
+.trialrow{grid-template-columns:4fr 7fr;align-items:start}
+.key{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:12px;font-size:var(--t-small);color:var(--soft)}
+.key span{display:flex;align-items:center;gap:10px} .key img{flex:none;width:32px;height:auto}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);margin-top:20px}
+.bones{display:grid;grid-template-columns:repeat(10,1fr);gap:3px 1px}
+.bones img{display:block;width:100%;height:auto;aspect-ratio:1.32;object-fit:cover}
+.pairs figcaption{font-size:var(--t-h3);margin-top:18px} .pairs strong{font-size:var(--t-num);line-height:1;letter-spacing:-.045em;margin-right:8px}
+/* the story is told on a strand of the same bone, with a dated line under it */
+.strand{height:18.6vw;margin:0 calc(-1*var(--edge));background:url(img/timeline.webp) center 45%/100% auto no-repeat}
+.axis{position:relative;height:16px;margin-bottom:14px;background:linear-gradient(var(--text),var(--text)) 0 6px/21% 3px no-repeat,linear-gradient(var(--text),var(--text)) right 6px/45.5% 3px no-repeat}
+.axis:before{content:"";position:absolute;left:22%;right:47%;top:5px;height:5px;background:radial-gradient(circle,#a8685d 1.8px,transparent 2.2px) 0 0/14px 5px}
+.axis i{position:absolute;top:0;width:3px;height:16px;background:var(--text)}
+.years{list-style:none;padding:0;position:relative;height:clamp(190px,17vw,250px);margin-top:8px}
+.years li{position:absolute;width:18%} .years .gap{width:23%;color:var(--soft)}
+.years strong{letter-spacing:-.025em;font-size:clamp(20px,1.9vw,28px);line-height:1.1} .years p{margin-top:10px}
+.nb{white-space:nowrap}
+
+@media (max-width:1099px){
+  .axis{display:none} .years{height:auto} .history{position:relative;padding-left:50px}
+  /* the same strand, standing up: time runs down the page */
+  .strand{position:absolute;margin:0;height:auto;top:0;bottom:0;left:calc(-1*var(--edge) - 26px);width:calc(var(--edge) + 62px);background:url(img/timeline-tall.webp) 0 0/100% 100% no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+  .years li,.years .gap{position:static;width:auto;border-left:4px solid var(--text);padding:0 0 30px 20px} .years .gap{border-left-style:dotted;border-color:#a8685d;padding-bottom:70px}
+}
+/* Phones: every section is one frame. --small is the height with the browser bars showing, --full without them.
+   Content fits inside --small and stays clear of the host's 63px corner badge. */
+:root{--small:100vh;--full:100vh}
+@supports (height:100svh){:root{--small:100svh;--full:100lvh}}
+#probe{position:absolute;visibility:hidden;width:0;height:var(--small)}
+@media (max-width:819px){
+  html{scroll-snap-type:y mandatory} footer{scroll-snap-align:end} section{scroll-snap-align:start;min-height:var(--full);--under:calc(var(--full) - var(--small) + 72px)}
+  :root{--t-small:14px;--t-num:34px} body{font-size:16px;line-height:1.4}
+  footer{padding:28px var(--edge) 72px}
+  #menu{top:12px;right:14px;height:36px;border-radius:18px;width:calc(var(--w) + 52px)} #menu.open{height:calc(var(--h) + 36px)} #menu button{height:36px;padding:0 14px;font-size:13px} #menu button:before,#menu button:after{right:14px} #menu a{padding:10px 14px} #stage{bottom:auto;height:var(--full)}
+  h1{font-size:clamp(28px,8vw,40px)} h2,.stick h2{font-size:clamp(25px,7vw,40px)}
+  .wide,#what,#why,#taken{padding:60px var(--edge) var(--under);gap:clamp(12px,calc(var(--small)*0.022),28px)}
+  .head p{margin-top:10px} .aside,.split .aside{font-size:14px;line-height:1.35;margin-top:8px}
+  .side .copy,#hook .copy{width:auto;margin:0 var(--edge)} .copy>*+*{margin-top:12px}
+  .long{min-height:var(--full)} .stick{position:static;height:auto;min-height:var(--full)}
+  #hook,#close,.stick{align-items:flex-end} #hook .copy,#close .copy,.stick .copy{padding-bottom:var(--under)}
+  .fact{padding-top:12px}
+
+  #what{gap:clamp(8px,calc(var(--small)*0.016),24px)} #what .aside{margin-top:0} .cutter{margin-top:0} .cutter label{margin-bottom:4px} .cutter p{margin-top:6px;min-height:2.8em}
+
+  #rhythm{justify-content:flex-end}
+  #rhythm .copy{margin:0;padding:12px var(--edge);background:#4c1518;display:grid;grid-template-columns:104px auto 1fr;gap:6px 16px;align-items:center;justify-items:start}
+  #rhythm .copy>*{margin:0} #rhythm .auto,#rhythm .control{display:contents} .day{grid-area:3/2} #again{grid-area:3/3} #autopulse{grid-area:4/2/5/4} #autoconst{grid-area:5/2/6/4}
+  #rhythm h2,#rhythm .copy>p{grid-column:1/-1} #rhythm h2{font-size:28px} #rhythm .copy>p{line-height:1.3} #rhythm .copy>p br{display:none}
+  #rhythm .press{grid-area:3/1/6/2} .press{width:104px} .press button{font-size:17px} #dayhelp{display:none} .day strong{font-size:20px}
+  .auto button{font-size:16px;line-height:1.3;padding:8px 12px} .auto .plain{padding:4px 0}
+  .band{grid-template-columns:1fr;gap:4px;padding:10px var(--edge) calc(var(--full) - var(--small) + 8px)}
+  .say{display:contents} #result{min-height:0;font-size:min(4.9vw,21px)} .band figcaption{font-size:14px} #trace{height:70px}
+  .band .note{order:3;font-size:13px;line-height:1.3;margin-top:2px;max-width:calc(100vw - var(--edge) - 200px)} /* sits beside the badge */
+  .tag{font-size:15px;padding:5px 9px} .tag small{font-size:13px}
+
+  .pair{gap:12px} .pair img{aspect-ratio:1.25;padding:0} .pair figcaption{margin-top:8px;font-size:15px;line-height:1.3} .pair strong{font-size:18px}
+  .two{grid-template-columns:1fr;gap:12px} .two details{padding:0 14px}
+
+  .split,#taken .split{grid-template-columns:1fr;gap:8px} .inject{height:clamp(130px,calc(var(--small)*0.24),240px)}
+  #daycurve{max-height:clamp(128px,calc(var(--small)*0.215),260px)} .big{font-size:17px}
+  .trialrow{gap:10px} .trialrow>div:first-child{display:contents} .trialrow .aside{order:3;margin:0;font-size:13px} h3{font-size:16px}
+  .key{font-size:14px;gap:2px 16px;margin-top:6px} .key img{width:24px} .key span{gap:6px}
+  .pairs{gap:22px;margin-top:10px} .bones{gap:3px 3px} .pairs figcaption{font-size:15px;margin-top:6px} .pairs strong{font-size:var(--t-num)}
+  .years li,.years .gap{padding:0 0 18px 16px} .years .gap{padding-bottom:36px} .years li:last-child{padding-bottom:0} .years strong{font-size:21px} .years p{margin-top:4px}
+}
+@media (min-width:820px) and (max-height:820px){
+  #story{padding-block:24px;gap:10px}
+  #rhythm h2{font-size:clamp(34px,6.6vh,54px)} #rhythm .copy>*+*{margin-top:12px} #rhythm .copy{padding:22px 0 14px} #rhythm .copy>p{line-height:1.35} .band{padding-top:18px;padding-bottom:14px} #result{font-size:24px} .press{width:clamp(116px,19vh,150px)} .press button{font-size:20px} #trace{height:90px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}.tag{transition:none}#menu,#menu *{transition:none}}
+
+/* keyboard focus: a thicker ring on the handle, so it doesn't cut through the numbers */
+#cut:focus-visible{outline:none}
+#cut:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 7px var(--text)}
+#cut:focus-visible::-moz-range-thumb{box-shadow:0 0 0 7px var(--text)}
+
+/* The question, Living bone, The takeaway: one text column.
+   Same left edge, width and headline size, and every headline starts on the same line of the screen. */
+#hook h1+p{font-size:var(--t-h3);font-weight:500}
+#treats .fact{border-top-width:1px;font-size:var(--t-small)}
+#treats .fact strong{font-size:var(--t-body)}
+@media (min-width:820px){
+  #hook .copy,#treats .copy,#close .copy{align-self:flex-start;width:min(31vw,512px);padding-top:30vh}
+  #hook .copy{padding-top:calc(30vh - 48px)} /* the name (24px) and its 24px gap sit above that line */
+  #hook .name{line-height:24px}
+  #hook h1{font-size:var(--t-h2)} /* long headline: one step down, so it clears the bone */
+  #hook h1+p{margin-top:32px}
+  #close .go{margin-top:40px}
+  #treats p+p{margin-top:16px}
+  #treats .fact{margin-top:40px;padding-top:16px}
+}
+@media (max-width:819px){
+  #treats h2,#close h2{font-size:clamp(28px,8vw,40px)} /* same as the h1 */
+  #hook h1+p,#hook .go{margin-top:16px}
+  #close .go{margin-top:24px}
+  #treats p+p{margin-top:8px}
+  #treats .fact{margin-top:20px}
+}
+
+/* The molecule: the lower row sits on the bead grid (28 beads across): slider under beads 1 to 14, footnote from bead 17 */
+@media (min-width:820px){
+  #what{display:grid;grid-template-columns:14fr 2fr 12fr;align-content:center;align-items:baseline;gap:48px 0;padding-block:64px}
+  #what .head,#what .chain{grid-column:1/-1}
+  #what .head p{margin-top:16px;max-width:560px;text-wrap:balance}
+  #what .cutter{margin-top:0}
+  #what .cutter label{margin-bottom:16px}
+  #what .aside{grid-column:3;max-width:360px}
+  #what .aside i{white-space:nowrap}
+
+  /* Try the rhythm */
+  #rhythm .copy{width:clamp(344px,33vw,500px);margin-block:auto;padding:40px 0}
+  #rhythm .copy>p{margin-top:16px}
+  #rhythm .control{margin-top:40px;gap:24px}
+  #rhythm .auto{margin-top:24px;gap:8px 16px}
+  #rhythm .auto button{font-size:var(--t-small);line-height:20px}
+  #rhythm .auto .plain{padding-inline:0}
+  #rhythm .press button,#rhythm .day strong,#rhythm #result{font-size:var(--t-h3)}
+  #rhythm .day span{margin-top:4px}
+  /* two lines across the band: result and caption on top, note and day numbers at the bottom */
+  #rhythm .band{padding-block:24px}
+  #rhythm .say{display:flex;flex-direction:column;justify-content:space-between}
+  #rhythm #result{line-height:1.2;min-height:2.4em;text-wrap:balance}
+  #rhythm .note{margin:0;line-height:20px}
+  #rhythm figcaption{line-height:24px}
+  #rhythm #trace{height:96px}
+}
+@media (min-width:820px) and (max-height:820px){
+  #what{row-gap:32px;padding-block:48px}
+  #rhythm h2{font-size:var(--t-h2)}
+  #rhythm .copy{padding:24px 0}
+  #rhythm .control{margin-top:24px}
+  #rhythm .band{padding-block:16px}
+}
+@media (max-width:819px){
+  /* on short screens the heading starts beside the pill, not under it */
+  #what{--tight:clamp(4px,calc(var(--small)*.04 - 22px),12px);padding-top:clamp(48px,calc(var(--small)*.15 - 50px),60px)}
+  #what .head p{margin-top:8px;line-height:1.35}
+  #what .cutter label{margin-bottom:var(--tight)}
+  #what .cutter p{margin-top:var(--tight);line-height:1.35;min-height:2.7em}
+  #what .aside{line-height:1.3}
+  #rhythm .auto button{min-height:40px}
+  #rhythm .auto .plain{margin-block:-8px}
+}
+
+/* Two rhythms: two equal columns, bone over caption, air to the right of each */
+#why .head,#why .pair,#why .two{max-width:none;column-gap:clamp(32px,5vw,80px)}
+/* the shift left cancels the empty margin in the picture: bone and caption share one centre and one left edge */
+#why .pair img{--w:min(100%,424px);width:var(--w);margin-left:calc(var(--w)*-.07);padding:0}
+#why .pair figcaption{margin-top:16px}
+#why .pair strong{margin-bottom:4px}
+#why .two>*{max-width:33em}
+#why details{background:none;padding:0}
+#why summary{font-weight:500;padding:0}
+#why details p{padding:8px 0 0}
+
+/* The daily dose: the curve is the focus, the drawing and the words stay quiet */
+#taken .split{align-items:start}
+#taken h2{max-width:11em}
+#taken .head p{max-width:27em;text-wrap:balance}
+#taken .head .aside{max-width:31em;margin-top:16px}
+#taken .inject{max-width:480px}
+#taken .inject g[font-size] text{font-size:20px}
+#taken .inject g[font-size] text:first-child{transform:translateY(3px)}
+#taken .big{font-size:var(--t-body);font-weight:400;letter-spacing:0;line-height:1.5}
+/* SVG units: these shrink as the drawing grows, so labels stay about 17px and 14px on screen */
+#taken #daycurve text{font-size:clamp(11px,31px - 1.25vw,22px)}
+#taken #daycurve text[font-weight]{font-size:clamp(13px,37.5px - 1.5vw,26px)}
+
+@media (min-width:820px){
+  #why{gap:40px} #why .two{min-height:7.5em}
+  #taken{gap:24px} #taken .dayline{margin-top:24px}
+}
+@media (min-width:820px) and (max-height:820px){
+  #why{padding-block:40px 24px;gap:28px}
+  #why .pair img{--w:min(100%,58vh)}
+  #taken{padding-block:40px 32px;gap:16px} #taken .dayline{margin-top:8px}
+  #taken .inject{max-width:58vh} #taken .inject g[font-size] text{font-size:24px}
+}
+@media (max-width:819px){
+  #why .pair,#why .two{column-gap:16px}
+  #why .pair img{--w:100%;margin-left:0}
+  #why .two{row-gap:4px}
+  #why .pair figcaption{margin-top:8px}
+  #why summary{padding:10px 0}
+  #why details p{padding:0}
+
+  #taken{padding-top:56px;gap:clamp(4px,calc(var(--small)*.05 - 29px),24px)}
+  #taken .head p,#taken .head .aside{margin-top:8px}
+  #taken .split{gap:8px}
+  #taken .inject{max-width:none;height:auto;aspect-ratio:640/272}
+  /* a shorter pen body, so the whole pen shows instead of being cut off */
+  #taken .inject g[transform]>:nth-child(n+3){transform:translate(54px,45px) scale(.6) translate(-54px,-45px)}
+  #taken .inject g[font-size] text{font-size:24px}
+  #taken #daycurve{max-height:none}
+  #taken #daycurve text{font-size:15px} #taken #daycurve text[font-weight]{font-size:16px}
+  #taken .big{font-size:var(--t-small);line-height:1.35}
+}
+@media (max-width:379px){#taken .head .aside,#taken .big{font-size:13px}}
+
+/* The evidence: 14 against 5 is the focus, so the numbers outgrow the headline */
+#build{gap:40px;--t-num:clamp(72px,6.8vw,104px)}
+#build .head{max-width:800px}
+#build h2{font-size:clamp(32px,3vw,46px)}
+#build h3{line-height:1.2}
+#build .key{margin-top:8px}
+#build .pairs{margin-top:24px}
+#build .pairs figcaption{margin-top:16px}
+
+/* The history: columns share the axis percentages, so each date hangs from its tick */
+#story{gap:40px}
+#story .years strong{font-size:var(--t-h3)}
+#story .gap strong{font-weight:500}
+#story .years p{margin-top:4px}
+@media (min-width:1100px){
+  #story .strand{margin-bottom:16px}
+  #story .axis{margin-bottom:12px;background-size:25.5% 3px,45.5% 3px}
+  #story .axis:before{left:27%;right:46.5%}
+  #story .years{display:grid;grid-template-columns:27fr 27.5fr 27.5fr 18fr;height:auto;margin:0}
+  #story .years li{position:static;width:auto;max-width:17em}
+  #story .years p{margin-top:8px}
+}
+
+@media (min-width:820px) and (max-height:820px){
+  #build{padding-block:32px;gap:24px}
+  #build .head{max-width:none}
+  #build .pairs{margin-top:16px}
+  #build .pairs figcaption{margin-top:8px}
+  #story{gap:24px}
+}
+
+@media (max-width:819px){
+  #build{padding-top:56px;gap:clamp(12px,calc(var(--small)*.022),20px);--t-num:44px}
+  #build h2{font-size:25px}
+  #build .trialrow{gap:clamp(12px,calc(var(--small)*.022),20px)}
+  #build .key{margin-top:4px;gap:0 16px}
+  #build .pairs{margin-top:8px}
+  #build .bones{gap:2px 3px}
+  #build .pairs figcaption{margin-top:4px}
+  #story{gap:24px}
+}
+@media (min-width:820px) and (max-width:1099px){
+  /* a longer, slimmer strand, so the standing bone keeps its proportions */
+  #story .strand{left:calc(-1*var(--edge));width:calc(var(--edge) + 32px)}
+  #story .years li{padding-bottom:40px}
+  #story .years .gap{padding-bottom:88px}
+  #story .years li:last-child{padding-bottom:0}
+}

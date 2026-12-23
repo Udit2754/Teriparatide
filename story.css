@@ -1,0 +1,45 @@
+/* The history: a long bone you travel along. Only when the 3D bone runs (.live). */
+#story .pin{display:contents}
+.live .strand{background:none}
+.live #story .years p{text-wrap:balance}
+@media (min-width:820px){
+  /* the history: the frame stays put while the strand and its dates travel past */
+  .live #story{display:block;padding-block:0;min-height:0;height:calc(100vh + var(--travel,0px));height:calc(100svh + var(--travel,0px))}
+  .live #story .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;margin:0 calc(-1*var(--edge));padding:0 var(--edge)}
+  .live #story .history{position:static;padding:0}
+  .live #story .strand{position:static;width:auto;height:clamp(240px,54vh,640px);margin:8px calc(-1*var(--edge)) 16px;-webkit-mask-image:none;mask-image:none}
+  .live #story .axis{display:block;width:calc(var(--pitch)*3 + 100vw);margin-bottom:16px;background:linear-gradient(var(--text),var(--text)) 0 6px/calc(var(--pitch)*.66) 3px no-repeat,linear-gradient(var(--text),var(--text)) right 6px/calc(var(--pitch)*1.2 + 100vw) 3px no-repeat}
+  .live #story .axis:before{left:calc(var(--pitch)*.7);right:calc(var(--pitch)*1.23 + 100vw)}
+  .live #story .axis i:nth-child(2){left:calc(var(--pitch)*2)!important} .live #story .axis i:nth-child(3){left:calc(var(--pitch)*3)!important}
+  .live #story .years{display:block;position:relative;height:132px;margin:0}
+  .live #story .years li{position:absolute;top:0;width:min(17em,calc(var(--pitch) - 40px));max-width:none;padding:0;border:0}
+  .live #story .years li:nth-child(1){left:0!important} .live #story .years li:nth-child(2){left:var(--pitch)!important} .live #story .years li:nth-child(3){left:calc(var(--pitch)*2)!important} .live #story .years li:nth-child(4){left:calc(var(--pitch)*3)!important}
+  .live #story .years strong{font-size:clamp(28px,2.6vw,40px);letter-spacing:-.03em}
+}
+@media (max-width:819px){
+  .live #story .pin{display:contents}
+  .live #story .history{position:static;padding:0}
+  .live #story .strand{position:static;width:auto;height:clamp(190px,calc(var(--small)*.42),360px);margin:0 calc(-1*var(--edge)) 12px;-webkit-mask-image:none;mask-image:none}
+  .live #story .years{display:flex;overflow:auto hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*var(--edge));padding:0 var(--edge);scroll-padding:0 var(--edge);height:auto}
+  .live #story .years::-webkit-scrollbar{display:none}
+  .live #story .years li{flex:0 0 76%;scroll-snap-align:start;padding:14px 24px 0 0;border:0;border-top:3px solid var(--text)} .live #story .years .gap{border-top:3px dotted #a8685d}
+  .live #story .years li:last-child{flex-basis:100%;padding-right:0}
+  /* a tick at each date; the last line runs off the screen like the bone does */
+  .live #story .years li{position:relative;left:0!important} .live #story .years li:not(.gap):before,.live #story .years li:last-child:after{content:"";position:absolute;background:var(--text)}
+  .live #story .years li:before{left:0;top:-3px;width:3px;height:9px} .live #story .years li:last-child:after{left:100%;top:-3px;width:var(--edge);height:3px}
+  .live #story .years:focus-visible{outline-offset:-3px}
+  .live #story .years strong{font-size:26px}
+}
+
+/* the slider: the same handle as in Two rhythms */
+.travel{display:none}
+.live .travel{display:block;position:relative;height:48px;margin:12px 24px 0;max-width:560px}
+.travel:before,.travel:after{content:"";position:absolute;left:-24px;right:-24px;top:23px;height:3px;background:#8d4a42}
+.travel:after{right:auto;width:calc(24px + 100%*var(--at,0));background:var(--text)}
+.travel input[type=range]{position:absolute;z-index:1;left:-24px;width:calc(100% + 48px);height:48px;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.travel input::-webkit-slider-thumb{width:48px;height:48px;margin:0} .travel input::-webkit-slider-runnable-track{height:48px}
+.travel input::-moz-range-thumb{width:48px;height:48px;border:0}
+.travel i{position:absolute;z-index:1;left:0;top:0;width:48px;height:48px;margin-left:-24px;border-radius:50%;pointer-events:none;background:var(--text) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%233f1013' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 17l-7 7 7 7M29 17l7 7-7 7'/%3E%3C/svg%3E")}
+.travel input:focus-visible+i{outline:3px solid var(--text);outline-offset:4px}
+@media (min-width:820px){.live #story .strand{height:clamp(190px,36vh,460px)} .live #story .axis,.live #story .years{will-change:transform}}
+@media (max-width:819px){.live #story .strand{height:clamp(150px,calc(var(--small)*.29),270px)} .live .travel{margin-top:12px}}

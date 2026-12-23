@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teriparatide: It's all in the rhythm</title>
+<meta name="description" content="An interactive explainer. The same hormone signal can wear bone down or build it up. Timing makes the difference.">
+<meta property="og:title" content="Teriparatide: It's all in the rhythm">
+<meta property="og:description" content="Tap or hold to see how the same hormone signal can build bone up or wear it down.">
+<meta name="theme-color" content="#5b1a1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b1a1d'/%3E%3Cpath d='M4 23h7l3-15 3 15h11' fill='none' stroke='%23d9f43c' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..600;1,14..32,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="live.css"><link rel="stylesheet" href="dose.css"><link rel="stylesheet" href="evidence.css"><link rel="stylesheet" href="story.css">
+</head>
+<body>
+<a class="skip" href="#rhythm">Skip to the interactive part</a>
+<div id="probe" aria-hidden="true"></div>
+<script src="frame.js"></script>
+<div id="stage" aria-hidden="true"><canvas id="bone"></canvas><canvas id="beads"></canvas><svg id="lines"></svg>
+  <div class="tag builders">Builders<small>osteoblasts</small></div>
+  <div class="tag clearers">Clearers<small>osteoclasts</small></div>
+</div>
+
+<nav id="menu" aria-label="Frames">
+  <button type="button" aria-expanded="false" aria-controls="frames"><span>The question</span></button>
+  <ol id="frames"><li><a href="#hook">The question</a></li><li><a href="#treats">Living bone</a></li><li><a href="#what">The molecule</a></li><li><a href="#rhythm">Try the rhythm</a></li><li><a href="#why">Two rhythms</a></li><li><a href="#taken">The daily dose</a></li><li><a href="#build">The evidence</a></li><li><a href="#story">The history</a></li><li><a href="#close">The takeaway</a></li></ol>
+</nav>
+
+<main>
+<section id="hook" class="side">
+  <div class="copy">
+    <p class="name">Teriparatide</p>
+    <h1>This hormone can break bone down. So how can a piece of it help build bone up?</h1>
+    <p>The answer is rhythm.</p>
+    <a class="go" href="#treats">See how</a>
+  </div>
+</section>
+
+<section id="treats" class="side long">
+  <div class="stick">
+    <div class="copy">
+      <h2>Your bones are never finished.</h2>
+      <p>One team of cells clears away old bone. Another builds new bone in its place.</p>
+      <p>In osteoporosis, clearing outpaces building. Bone grows thin and fragile, and breaks more easily.</p>
+      <p class="fact">About <strong>1 in 3 women</strong> and <strong>1 in 5 men</strong> over 50 will break a bone because of osteoporosis.</p>
+    </div>
+  </div>
+</section>
+
+<section id="what" class="wide">
+  <div class="head">
+    <h2>A small piece of a natural hormone.</h2>
+    <p>Your body makes parathyroid hormone, a chain of 84 amino acids that helps control calcium. Teriparatide copies just the first 34: the part that carries the message.</p>
+  </div>
+  <div class="chain" id="chain">
+    <svg id="beadchain" role="img" aria-label="A chain of 84 beads. Each bead is one amino acid."></svg>
+  </div>
+  <div class="cutter">
+    <label for="cut" id="cutlabel">Slide to cut the chain after bead 34</label>
+    <div class="ruler">
+      <div class="goal" aria-hidden="true"></div>
+      <input id="cut" type="range" min="1" max="83" value="70" aria-describedby="cutsay">
+      <div class="scale" aria-hidden="true"></div>
+    </div>
+    <p id="cutsay" aria-live="polite">Cutting after bead 70. Go shorter.</p>
+  </div>
+  <p class="aside">Type of molecule: a peptide, which is a short chain of amino acids. The medicine is made using modified <i>E. coli</i> bacteria.</p>
+</section>
+
+<section id="rhythm" class="side">
+  <div class="copy">
+    <h2>You set the rhythm.</h2>
+    <p>Tap once a day for a short pulse. <br>Hold for a constant signal. <br>Watch what the bone does.</p>
+    <div class="control">
+      <div class="press">
+        <svg viewBox="0 0 176 176" aria-hidden="true"><circle cx="88" cy="88" r="82"/><circle id="dial" cx="88" cy="88" r="82" transform="rotate(-90 88 88)"/></svg>
+        <button id="press" type="button" aria-describedby="dayhelp">Tap<br>or hold</button>
+      </div>
+      <p class="day"><strong id="day">Day 1</strong><span id="dayhelp">The ring fills once for each day.</span></p>
+    </div>
+    <div class="auto">
+      <button id="autopulse" type="button" aria-pressed="false">Play daily pulse</button>
+      <button id="autoconst" type="button" aria-pressed="false">Play constant signal</button>
+      <button id="again" type="button" class="plain">Start over</button>
+    </div>
+  </div>
+  <div class="band">
+    <div class="say">
+      <p id="result" aria-live="polite">Your bone is waiting for a signal.</p>
+      <p class="note">Simplified illustration. Time is sped up, and changes in real bone take months.</p>
+    </div>
+    <figure><figcaption>Hormone signal in the body</figcaption><canvas id="trace" aria-hidden="true"></canvas></figure>
+  </div>
+</section>
+
+<section id="why" class="wide">
+  <div class="head"><h2>Same signal. Different rhythm. Opposite result.</h2></div>
+  <div class="compare"><input type="range" id="compare" min="0" max="100" step="0.5" value="50" aria-label="Compare the bone under a daily pulse and under a constant signal"><i aria-hidden="true"></i></div>
+  <div class="pair">
+    <figure><img src="img/same-pulse.webp" loading="lazy" alt="Thick, well-connected bone with many builder cells and a few clearer cells."><figcaption><strong>Daily pulse</strong>Both teams get busier. Builders pull ahead.</figcaption></figure>
+    <figure><img src="img/same-constant.webp" loading="lazy" alt="The same bone worn thin, with more clearer cells sitting in hollows, and fewer builder cells."><figcaption><strong>Constant signal</strong>Both teams get busier. Clearers pull ahead.</figcaption></figure>
+  </div>
+  <div class="two">
+    <p>Teriparatide docks onto receptors on the surface of cells. A brief daily signal favours building over clearing. When the body has too much parathyroid hormone all the time, clearing can win instead.</p>
+    <details>
+      <summary>Look closer: who gets the message?</summary>
+      <p>The clearers mostly get the message second-hand. The hormone signals to the builders' family of cells, which then call the clearers in. A constant signal keeps that call going.</p>
+    </details>
+  </div>
+</section>
+
+<section id="taken" class="wide">
+  <div class="flesh" role="img" aria-label="An injection pen with its needle just under the skin, in the fatty layer above the muscle.">
+    <img class="cut" src="img/dose-skin.webp" srcset="img/dose-skin-s.webp 1495w, img/dose-skin.webp 2990w" sizes="(max-width:819px) 748px, 2200px" alt=""><canvas></canvas><img class="pen" src="img/dose-pen.webp" alt="">
+    <span>Skin</span><span>Fatty layer</span><span>Muscle</span>
+  </div>
+  <div class="head"><h2>One small injection. Once a day.</h2>
+      <p>A pre-filled pen delivers 20 micrograms under the skin of the thigh or abdomen.</p>
+      <p class="aside">Prescription only. Use beyond 2 years in a lifetime is considered only if fracture risk is still high.</p></div>
+  <div class="dayline"><svg id="daycurve" role="img" aria-label="Level of teriparatide over 24 hours. It peaks at about 30 minutes, is too low to measure within 3 hours, and stays quiet for the rest of the day."></svg><input type="range" id="hour" min="0" max="24" step="0.25" value="0.5" aria-label="Hours since the injection" aria-valuetext="0.5 hours"></div>
+  <p class="big">Levels peak in about 30 minutes and are too low to measure within 3 hours. That is the pulse.</p>
+</section>
+
+<section id="build" class="wide">
+  <div class="split trialrow">
+    <div><div class="head"><h2>Many treatments slow the clearers. This one spurs the builders.</h2></div>
+      <p>Bisphosphonates, a common choice, slow bone loss. Teriparatide stimulates new bone. The gains can fade after stopping, so another medicine often follows to protect them.</p>
+      <p class="aside">From a trial of 1,637 women with osteoporosis after menopause. The median trial length was 19 months. All took calcium and vitamin D. Figures are rounded and are for the 20 microgram dose.</p></div>
+    <div><h3>New spine fractures, out of every 100 women</h3>
+      <p class="key"><span><i class="well"></i>One woman</span><span><i class="hurt"></i>One woman with a new spine fracture</span></p>
+      <div class="pairs"><figure><div class="bones" data-n="14" role="img" aria-label="14 of 100 women had a new spine fracture."></div><figcaption><strong>14</strong> on placebo</figcaption></figure><figure><div class="bones" data-n="5" role="img" aria-label="5 of 100 women had a new spine fracture."></div><figcaption><strong>5</strong> on teriparatide</figcaption></figure></div></div>
+  </div>
+</section>
+
+<section id="story" class="wide"><div class="pin">
+  <div class="head"><h2>The clue that was forgotten.</h2></div>
+  <div class="history">
+    <div class="strand" aria-hidden="true"></div>
+    <div class="axis" aria-hidden="true"><i style="left:0"></i><i style="left:54.5%"></i><i style="left:82%"></i></div>
+    <ol class="years" aria-label="Timeline, 1932 to 2002">
+      <li style="left:0"><strong>1932</strong><p>Hans Selye finds that daily injections of parathyroid extract build bone in rats.</p></li>
+      <li class="gap" style="left:27%"><strong>For decades</strong><p>The hormone is known mainly for breaking bone down, and the clue is largely forgotten.</p></li>
+      <li style="left:54.5%"><strong>1976 to 1980</strong><p>Small human studies test the <span class="nb">34-piece</span> fragment in osteoporosis.</p></li>
+      <li style="left:82%"><strong>2002</strong><p>Teriparatide is approved in the US to treat osteoporosis.</p></li>
+    </ol>
+    <div class="travel"><input type="range" id="travel" min="0" max="100" step="0.5" value="0" aria-label="Travel along the timeline"><i aria-hidden="true"></i></div>
+  </div>
+</div></section>
+
+<section id="close" class="side">
+  <div class="copy">
+    <h2>Sometimes it isn’t only the message that matters. It’s the rhythm.</h2>
+    <a class="go" href="#rhythm">Try the rhythm again</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>For education only. Not medical advice.</strong> The bone and cells are illustrations, not measured data. Medicine details follow US prescribing information; approvals and guidance differ by country.</p>
+  <details>
+    <summary>Sources</summary>
+    <ol>
+      <li><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021318s059lbl.pdf">US prescribing information for teriparatide, FDA, 2026</a>: structure, action, dose, timing and trial results.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5407089/">Parathyroid hormone: anabolic and catabolic actions on the skeleton</a>: how the two cell teams respond.</li>
+      <li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/jbmr.3051">Cosman and others, 2017</a>, and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10118815/">Anabolic therapy for osteoporosis</a>: comparison with other treatments.</li>
+      <li><a href="https://www.osteoporosis.foundation/facts-statistics/epidemiology-of-osteoporosis-and-fragility-fractures">International Osteoporosis Foundation</a>: how common fractures are.</li>
+      <li>Selye H. Endocrinology 1932;16:547–558. Reviewed in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3302045/">Osteoporotic fracture and parathyroid hormone</a>.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/6992932/">Reeve J and others. BMJ 1980;280:1340–1344</a>, and Reeve J and others, Lancet 1976;1:1035: early human studies.</li>
+      <li><a href="https://ora.ox.ac.uk/objects/uuid:c497ff1c-1f34-46a9-81bd-88a0d9967962">Reeve J, 2020</a>: how the early finding was forgotten.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9465003/">Krege JH and others, 2022</a>: US approval in 2002.</li>
+    </ol>
+  </details>
+</footer>
+
+<script src="bone.js"></script>
+<script src="rhythm.js"></script>
+<script src="dose.js"></script>
+<script src="evidence.js"></script>
+<script src="main.js"></script>
+<script src="magnet.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
